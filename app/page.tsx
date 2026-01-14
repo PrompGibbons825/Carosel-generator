@@ -1,9 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { BrandKitSidebar } from "@/components/BrandKitSidebar";
-import { CanvasEditor } from "@/components/CanvasEditor";
 import { SlideNavigator } from "@/components/SlideNavigator";
 import { ProjectDashboard } from "@/components/ProjectDashboard";
+
+// Dynamically import CanvasEditor with SSR disabled to avoid Konva canvas module issues
+const CanvasEditor = dynamic(() => import("@/components/CanvasEditor").then((mod) => ({ default: mod.CanvasEditor })), {
+  ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center h-full text-gray-500">
+      <p>Loading canvas editor...</p>
+    </div>
+  ),
+});
 
 export default function Home() {
   return (
